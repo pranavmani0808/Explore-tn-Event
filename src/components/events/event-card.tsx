@@ -97,7 +97,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
           </div>
           <div className="flex items-center gap-1.5 truncate">
             <MapPin className="size-3.5 text-zinc-500 shrink-0" />
-            <span className="truncate">{event.location?.address || event.location?.district}</span>
+            <span className="truncate">{event.address || event.district || (event as any).location?.address || (event as any).location?.district}</span>
           </div>
         </div>
 

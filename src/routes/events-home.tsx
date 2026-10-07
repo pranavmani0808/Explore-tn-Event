@@ -28,27 +28,39 @@ const CATEGORIES: { label: string; value: string; icon: string }[] = [
 ];
 
 export const EventsHomePage: React.FC = () => {
-  const allEvents = useMemo(() => getEventsList(), []);
+  const [allEvents, setAllEvents] = useState(() => getEventsList());
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedDistrict, setSelectedDistrict] = useState('all');
   const [activeView, setActiveView] = useState<'cards' | 'map' | 'calendar'>('cards');
   const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
 
+  React.useEffect(() => {
+    const handleEventsChange = () => {
+      setAllEvents(getEventsList());
+    };
+    window.addEventListener('etn_events_updated', handleEventsChange);
+    return () => window.removeEventListener('etn_events_updated', handleEventsChange);
+  }, []);
+
   const districts = useMemo(() => {
-    const list = Array.from(new Set(allEvents.map((e) => e.location?.district).filter(Boolean)));
+    const list = Array.from(new Set(allEvents.map((e) => e.district || (e as any).location?.district).filter(Boolean)));
     return ['all', ...list];
   }, [allEvents]);
 
   const filteredEvents = useMemo(() => {
     return allEvents.filter((e) => {
+      const address = e.address || (e as any).location?.address || '';
+      const desc = e.shortDescription || e.fullDescription || (e as any).description || '';
+      const district = e.district || (e as any).location?.district || '';
       const matchSearch =
         e.title.toLowerCase().includes(search.toLowerCase()) ||
-        e.description.toLowerCase().includes(search.toLowerCase()) ||
-        (e.location?.address && e.location.address.toLowerCase().includes(search.toLowerCase()));
+        desc.toLowerCase().includes(search.toLowerCase()) ||
+        address.toLowerCase().includes(search.toLowerCase()) ||
+        district.toLowerCase().includes(search.toLowerCase());
 
       const matchCategory = selectedCategory === 'all' || e.category === selectedCategory;
-      const matchDistrict = selectedDistrict === 'all' || e.location?.district === selectedDistrict;
+      const matchDistrict = selectedDistrict === 'all' || district === selectedDistrict;
 
       return matchSearch && matchCategory && matchDistrict;
     });

@@ -715,13 +715,62 @@ export const FESTIVAL_CALENDAR_MONTHS: FestivalCalendarMonth[] = [
 export function getEventsList(): ExploreTNEvent[] {
   if (typeof window === "undefined") return EXPLORE_TN_EVENTS;
   try {
-    const raw = localStorage.getItem("etn_custom_events");
-    if (raw) {
-      const custom: ExploreTNEvent[] = JSON.parse(raw);
-      return [...custom, ...EXPLORE_TN_EVENTS];
-    }
+    const deletedRaw = localStorage.getItem("etn_deleted_event_ids");
+    const deletedIds: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
+
+    const customRaw = localStorage.getItem("etn_custom_events");
+    const custom: ExploreTNEvent[] = customRaw ? JSON.parse(customRaw) : [];
+
+    const combined = [...custom, ...EXPLORE_TN_EVENTS];
+    return combined.filter((e) => !deletedIds.includes(e.id));
   } catch {}
   return EXPLORE_TN_EVENTS;
+}
+
+export function saveEvent(event: ExploreTNEvent): void {
+  if (typeof window === "undefined") return;
+  const customRaw = localStorage.getItem("etn_custom_events");
+  const customList: ExploreTNEvent[] = customRaw ? JSON.parse(customRaw) : [];
+
+  const existingIdx = customList.findIndex((e) => e.id === event.id);
+  let updatedList: ExploreTNEvent[];
+
+  if (existingIdx >= 0) {
+    updatedList = [...customList];
+    updatedList[existingIdx] = event;
+  } else {
+    // Check if it's overwriting a base event
+    const isBaseEvent = EXPLORE_TN_EVENTS.some((e) => e.id === event.id);
+    if (isBaseEvent) {
+      updatedList = [event, ...customList];
+    } else {
+      updatedList = [event, ...customList];
+    }
+  }
+
+  localStorage.setItem("etn_custom_events", JSON.stringify(updatedList));
+  window.dispatchEvent(new CustomEvent("etn_events_updated"));
+}
+
+export function deleteEvent(eventId: string): void {
+  if (typeof window === "undefined") return;
+  // Remove from custom if present
+  const customRaw = localStorage.getItem("etn_custom_events");
+  if (customRaw) {
+    const customList: ExploreTNEvent[] = JSON.parse(customRaw);
+    const filtered = customList.filter((e) => e.id !== eventId);
+    localStorage.setItem("etn_custom_events", JSON.stringify(filtered));
+  }
+
+  // Mark in deleted list
+  const deletedRaw = localStorage.getItem("etn_deleted_event_ids");
+  const deletedIds: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
+  if (!deletedIds.includes(eventId)) {
+    deletedIds.push(eventId);
+    localStorage.setItem("etn_deleted_event_ids", JSON.stringify(deletedIds));
+  }
+
+  window.dispatchEvent(new CustomEvent("etn_events_updated"));
 }
 
 export function getEventBySlug(slug: string): ExploreTNEvent | undefined {

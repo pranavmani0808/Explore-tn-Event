@@ -1,31 +1,22 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {
-  Compass,
-  Map,
-  Route,
-  BookOpen,
   CalendarDays,
-  Search,
   Bookmark,
   Sparkles,
   User,
   Menu,
-  X,
-  ExternalLink
+  X
 } from 'lucide-react';
 
 export const PublicNav: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Destinations', href: 'https://explore-tn-ochre.vercel.app/destinations', external: true, icon: Compass },
-    { label: 'Map Explorer', href: 'https://explore-tn-ochre.vercel.app/map', external: true, icon: Map },
-    { label: 'Trails & Routes', href: 'https://explore-tn-ochre.vercel.app/routes', external: true, icon: Route },
-    { label: 'Travel Guides', href: 'https://explore-tn-ochre.vercel.app/guides', external: true, icon: BookOpen },
-    { label: 'Events', href: '/events', external: false, icon: CalendarDays, highlight: true },
-    { label: 'Saved', href: 'https://explore-tn-ochre.vercel.app/saved', external: true, icon: Bookmark },
-    { label: 'Plan Route', href: 'https://explore-tn-ochre.vercel.app/ai-plan', external: true, icon: Sparkles },
+    { label: 'Events Discovery', href: '/events', icon: CalendarDays },
+    { label: 'My Bookings & History', href: '/my-participations', icon: Bookmark },
+    { label: 'Live Attendees & Check-in', href: '/admin/attendees', icon: Sparkles },
+    { label: 'Manage Events', href: '/admin/events', icon: CalendarDays },
   ];
 
   return (
@@ -46,30 +37,18 @@ export const PublicNav: React.FC = () => {
           </Link>
 
           {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1.5">
             {navLinks.map((item) => {
               const Icon = item.icon;
-              if (item.external) {
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors"
-                  >
-                    <Icon className="size-3.5" />
-                    <span>{item.label}</span>
-                  </a>
-                );
-              }
               return (
                 <NavLink
                   key={item.label}
                   to={item.href}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    `flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
                       isActive
-                        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-sm'
-                        : 'text-zinc-300 hover:text-white hover:bg-zinc-800/60'
+                        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-sm font-bold'
+                        : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
                     }`
                   }
                 >
@@ -80,15 +59,15 @@ export const PublicNav: React.FC = () => {
             })}
           </div>
 
-          {/* Right Action: Account */}
+          {/* Right Action: My Participations & Badge */}
           <div className="hidden sm:flex items-center gap-3">
-            <a
-              href="https://explore-tn-ochre.vercel.app/login"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-zinc-800/60 transition-colors"
+            <Link
+              to="/my-participations"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-zinc-800/60 transition-colors border border-zinc-800"
             >
-              <User className="size-3.5 text-zinc-400" />
-              <span>Account</span>
-            </a>
+              <User className="size-3.5 text-emerald-400" />
+              <span>My Passes</span>
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
@@ -106,24 +85,18 @@ export const PublicNav: React.FC = () => {
         <div className="lg:hidden bg-[#0d121a] border-b border-zinc-800 px-4 pt-2 pb-4 space-y-1 text-xs">
           {navLinks.map((item) => {
             const Icon = item.icon;
-            if (item.external) {
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800"
-                >
-                  <Icon className="size-4" />
-                  <span>{item.label}</span>
-                </a>
-              );
-            }
             return (
               <NavLink
                 key={item.label}
                 to={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                className={({ isActive }) =>
+                  `flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all ${
+                    isActive
+                      ? 'font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                      : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                  }`
+                }
               >
                 <Icon className="size-4" />
                 <span>{item.label}</span>

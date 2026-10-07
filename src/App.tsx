@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { PublicNav } from '@/components/layout/public-nav';
 import { EventsHomePage } from '@/routes/events-home';
 import { EventDetailPage } from '@/routes/event-detail';
+import { UserParticipationPage } from '@/routes/user-participation';
+import { EventLiveAttendeesPage } from '@/routes/event-live-attendees';
+import { EventAdminManagementPage } from '@/routes/event-admin-management';
 
 export function App() {
   return (
@@ -14,6 +17,9 @@ export function App() {
             <Route path="/" element={<Navigate to="/events" replace />} />
             <Route path="/events" element={<EventsHomePage />} />
             <Route path="/events/:slug" element={<EventDetailPage />} />
+            <Route path="/my-participations" element={<UserParticipationPage />} />
+            <Route path="/admin/attendees" element={<EventLiveAttendeesPage />} />
+            <Route path="/admin/events" element={<EventAdminManagementPage />} />
             <Route path="*" element={<Navigate to="/events" replace />} />
           </Routes>
         </main>

@@ -29,6 +29,7 @@ export const EventDetailPage: React.FC = () => {
   // Booking Form State
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
+  const [userPhone, setUserPhone] = useState('');
   const [ticketsCount, setTicketsCount] = useState(1);
 
   if (!event) {
@@ -45,22 +46,38 @@ export const EventDetailPage: React.FC = () => {
 
   const handleBooking = (e: React.FormEvent) => {
     e.preventDefault();
+    const eventPrice = event.priceNumber || (event as any).price || 0;
+    const bookingId = `bk-${Date.now().toString().slice(-6)}`;
+    
+    // Auto generate allocated seat labels
+    const allocated: string[] = [];
+    const seatPrefix = event.category === 'trips' ? 'Trip Seat' : 'Pass';
+    for (let i = 1; i <= ticketsCount; i++) {
+      allocated.push(`${seatPrefix} #${Math.floor(Math.random() * 40) + 1}`);
+    }
+
     saveUserBooking({
+      id: bookingId,
       eventId: event.id,
       eventTitle: event.title,
       eventSlug: event.slug,
       userId: `guest-${Date.now()}`,
       userName,
       userEmail,
-      ticketsCount,
-      totalAmount: (event.price || 0) * ticketsCount,
-      bookingStatus: 'CONFIRMED',
+      userPhone,
+      bookingType: event.category === 'trips' ? 'TRIP_SEAT' : event.isFree ? 'REGISTRATION' : 'TICKET',
+      numberOfSeats: ticketsCount,
+      allocatedSeats: allocated,
+      totalAmount: event.isFree ? 0 : eventPrice * ticketsCount,
+      bookedAt: new Date().toISOString(),
+      status: 'CONFIRMED',
+      checkedIn: false,
     });
     setBookingSuccess(true);
     setTimeout(() => {
       setBookingSuccess(false);
       setBookingModalOpen(false);
-    }, 2500);
+    }, 2000);
   };
 
   const toggleSave = () => {
@@ -265,7 +282,7 @@ export const EventDetailPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Email Address</label>
+                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Email Address *</label>
                   <input
                     type="email"
                     required
@@ -273,6 +290,17 @@ export const EventDetailPage: React.FC = () => {
                     value={userEmail}
                     onChange={(e) => setUserEmail(e.target.value)}
                     className="w-full h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Mobile / WhatsApp Number</label>
+                  <input
+                    type="tel"
+                    placeholder="+91 98401 XXXXX"
+                    value={userPhone}
+                    onChange={(e) => setUserPhone(e.target.value)}
+                    className="w-full h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 

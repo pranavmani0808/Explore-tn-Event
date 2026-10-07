@@ -1,4 +1,3 @@
-import { ExplorerPlace } from "./canonical-places";
 
 export type EventCategory =
   | "trips"
