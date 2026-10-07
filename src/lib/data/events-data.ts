@@ -712,6 +712,92 @@ export const FESTIVAL_CALENDAR_MONTHS: FestivalCalendarMonth[] = [
   }
 ];
 
+import { supabase, supabaseAdmin } from "../supabase/client";
+
+// Global Realtime Bus
+const eventsChannel = typeof window !== "undefined"
+  ? supabase.channel("exploretn_events_bus", { config: { broadcast: { self: false } } })
+  : null;
+
+if (eventsChannel) {
+  eventsChannel
+    .on("broadcast", { event: "event_sync" }, (payload) => {
+      if (payload.payload) {
+        const { customEvents, deletedIds } = payload.payload;
+        if (Array.isArray(customEvents)) {
+          localStorage.setItem("etn_custom_events", JSON.stringify(customEvents));
+        }
+        if (Array.isArray(deletedIds)) {
+          localStorage.setItem("etn_deleted_event_ids", JSON.stringify(deletedIds));
+        }
+        window.dispatchEvent(new CustomEvent("etn_events_updated"));
+      }
+    })
+    .subscribe();
+}
+
+// Fetch latest events from Supabase Cloud on startup
+export async function syncEventsFromCloud(): Promise<void> {
+  if (typeof window === "undefined") return;
+  try {
+    const { data, error } = await supabase
+      .from("place_suggestions")
+      .select("description")
+      .eq("category", "GLOBAL_EVENT_REGISTRY")
+      .maybeSingle();
+
+    if (!error && data?.description) {
+      const parsed = JSON.parse(data.description);
+      if (parsed.events && Array.isArray(parsed.events)) {
+        localStorage.setItem("etn_custom_events", JSON.stringify(parsed.events));
+      }
+      if (parsed.deletedIds && Array.isArray(parsed.deletedIds)) {
+        localStorage.setItem("etn_deleted_event_ids", JSON.stringify(parsed.deletedIds));
+      }
+      window.dispatchEvent(new CustomEvent("etn_events_updated"));
+    }
+  } catch (err) {
+    console.warn("[Cloud Event Sync] Notice:", err);
+  }
+}
+
+// Initial pull on script load
+if (typeof window !== "undefined") {
+  syncEventsFromCloud();
+}
+
+async function syncEventsToCloud(customList: ExploreTNEvent[], deletedIds: string[]) {
+  try {
+    // 1. Persist to shared Supabase registry
+    const payload = {
+      events: customList,
+      deletedIds,
+      lastSyncedAt: new Date().toISOString()
+    };
+    await supabaseAdmin
+      .from("place_suggestions")
+      .update({
+        description: JSON.stringify(payload),
+        updated_at: new Date().toISOString()
+      })
+      .eq("category", "GLOBAL_EVENT_REGISTRY");
+
+    // 2. Broadcast via Supabase Realtime so live user sessions update instantly
+    if (eventsChannel) {
+      await eventsChannel.send({
+        type: "broadcast",
+        event: "event_sync",
+        payload: {
+          customEvents: customList,
+          deletedIds
+        }
+      });
+    }
+  } catch (err) {
+    console.warn("[Cloud Event Push] Notice:", err);
+  }
+}
+
 export function getEventsList(): ExploreTNEvent[] {
   if (typeof window === "undefined") return EXPLORE_TN_EVENTS;
   try {
@@ -739,27 +825,25 @@ export function saveEvent(event: ExploreTNEvent): void {
     updatedList = [...customList];
     updatedList[existingIdx] = event;
   } else {
-    // Check if it's overwriting a base event
-    const isBaseEvent = EXPLORE_TN_EVENTS.some((e) => e.id === event.id);
-    if (isBaseEvent) {
-      updatedList = [event, ...customList];
-    } else {
-      updatedList = [event, ...customList];
-    }
+    updatedList = [event, ...customList];
   }
 
   localStorage.setItem("etn_custom_events", JSON.stringify(updatedList));
   window.dispatchEvent(new CustomEvent("etn_events_updated"));
+
+  const deletedRaw = localStorage.getItem("etn_deleted_event_ids");
+  const deletedIds: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
+  syncEventsToCloud(updatedList, deletedIds);
 }
 
 export function deleteEvent(eventId: string): void {
   if (typeof window === "undefined") return;
-  // Remove from custom if present
   const customRaw = localStorage.getItem("etn_custom_events");
+  let updatedCustomList: ExploreTNEvent[] = [];
   if (customRaw) {
     const customList: ExploreTNEvent[] = JSON.parse(customRaw);
-    const filtered = customList.filter((e) => e.id !== eventId);
-    localStorage.setItem("etn_custom_events", JSON.stringify(filtered));
+    updatedCustomList = customList.filter((e) => e.id !== eventId);
+    localStorage.setItem("etn_custom_events", JSON.stringify(updatedCustomList));
   }
 
   // Mark in deleted list
@@ -771,6 +855,7 @@ export function deleteEvent(eventId: string): void {
   }
 
   window.dispatchEvent(new CustomEvent("etn_events_updated"));
+  syncEventsToCloud(updatedCustomList, deletedIds);
 }
 
 export function getEventBySlug(slug: string): ExploreTNEvent | undefined {
