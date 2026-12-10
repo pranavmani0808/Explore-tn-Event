@@ -712,7 +712,7 @@ export const FESTIVAL_CALENDAR_MONTHS: FestivalCalendarMonth[] = [
   }
 ];
 
-import { supabase, supabaseAdmin } from "../supabase/client";
+import { supabase } from "../supabase/client";
 
 // Global Realtime Bus
 const eventsChannel = typeof window !== "undefined"
@@ -774,13 +774,15 @@ async function syncEventsToCloud(customList: ExploreTNEvent[], deletedIds: strin
       deletedIds,
       lastSyncedAt: new Date().toISOString()
     };
-    await supabaseAdmin
+    // Uses the signed-in host's session; RLS decides whether the write is allowed
+    const { error } = await supabase
       .from("place_suggestions")
       .update({
         description: JSON.stringify(payload),
         updated_at: new Date().toISOString()
       })
       .eq("category", "GLOBAL_EVENT_REGISTRY");
+    if (error) throw error;
 
     // 2. Broadcast via Supabase Realtime so live user sessions update instantly
     if (eventsChannel) {

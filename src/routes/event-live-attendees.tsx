@@ -21,6 +21,7 @@ import {
   EventBooking
 } from '@/lib/state/events-state-manager';
 import { getEventsList } from '@/lib/data/events-data';
+import { MAIN_SITE } from '@/components/layout/public-nav';
 
 export const EventLiveAttendeesPage: React.FC = () => {
   const [bookings, setBookings] = useState<EventBooking[]>(() => getUserBookings());
@@ -106,18 +107,20 @@ export const EventLiveAttendeesPage: React.FC = () => {
           >
             Manage Events
           </Link>
-          <Link
-            to="/events"
+          <a
+            href={MAIN_SITE}
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs hover:bg-emerald-400 transition-colors"
           >
-            Public Catalog
-          </Link>
+            Public Catalog ↗
+          </a>
         </div>
       </div>
 
       {/* KPI Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
               Registered Attendees
@@ -131,7 +134,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
               Live Checked-In Count
@@ -145,7 +148,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
               Allocated Seats / Passes
@@ -161,7 +164,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
       </div>
 
       {/* Filters Bar */}
-      <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-2.5 size-4 text-zinc-500" />
           <input
@@ -213,7 +216,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
       </div>
 
       {/* Attendees Table */}
-      <div className="rounded-2xl bg-[#0d121a] border border-zinc-800 overflow-hidden shadow-xl">
+      <div className="rounded-2xl bg-[#ffffff] border border-zinc-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-zinc-900/80 border-b border-zinc-800 text-[10px] font-mono uppercase text-zinc-400">
@@ -333,7 +336,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
       {/* Seat Allocation Modal */}
       {editingBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#0d121a] border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md bg-[#ffffff] border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-white">Allocate Seat / Spot</h3>

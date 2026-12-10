@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { getEventsList, saveEvent, deleteEvent } from '@/lib/data/events-data';
 import { ExploreTNEvent, EventCategory, EventAccessType, EventStatus } from '@/types/events';
+import { MAIN_SITE } from '@/components/layout/public-nav';
 
 const EMPTY_EVENT: Partial<ExploreTNEvent> = {
   title: '',
@@ -211,7 +212,7 @@ export const EventAdminManagementPage: React.FC = () => {
       </div>
 
       {/* Search & Filters */}
-      <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-2.5 size-4 text-zinc-500" />
           <input
@@ -246,7 +247,7 @@ export const EventAdminManagementPage: React.FC = () => {
       </div>
 
       {/* Events Table */}
-      <div className="rounded-2xl bg-[#0d121a] border border-zinc-800 overflow-hidden shadow-xl">
+      <div className="rounded-2xl bg-[#ffffff] border border-zinc-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-zinc-900/80 border-b border-zinc-800 text-[10px] font-mono uppercase text-zinc-400">
@@ -312,13 +313,15 @@ export const EventAdminManagementPage: React.FC = () => {
                   </td>
 
                   <td className="px-4 py-3.5 text-right space-x-1.5 whitespace-nowrap">
-                    <Link
-                      to={`/events/${ev.slug}`}
+                    <a
+                      href={`${MAIN_SITE}/events/${ev.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 inline-block transition-colors"
                       title="View Public Page"
                     >
                       <ExternalLink className="size-3.5" />
-                    </Link>
+                    </a>
                     <button
                       onClick={() => handleOpenEdit(ev)}
                       className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-400 inline-block transition-colors cursor-pointer"
@@ -344,7 +347,7 @@ export const EventAdminManagementPage: React.FC = () => {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-          <div className="w-full max-w-2xl bg-[#0d121a] border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4 my-8">
+          <div className="w-full max-w-2xl bg-[#ffffff] border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4 my-8">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <h3 className="text-base font-bold text-white">
                 {isEditing ? `Edit Event: ${currentEvent.title}` : 'Add New Event Details'}
