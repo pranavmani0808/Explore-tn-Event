@@ -17,9 +17,30 @@ export function useSession(): Session | null | undefined {
 // app_metadata can only be set by the ExploreTN team (service role), never by the user
 export const isHost = (s: Session) => s.user.app_metadata?.role === 'event_host';
 
-// UI gate only: the database must also refuse writes from signed-out users (RLS).
+// UI gate only: the database refuses saves from anyone who is not a host right now (RLS + is_event_host()).
+// The login token keeps its role for up to an hour, so ask the database whether this account is
+// still a host (is_event_host() reads the live account) and sign out the moment it is not.
+function useSignOutWhenRemoved(session: Session | null | undefined) {
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!userId) return;
+    const check = async () => {
+      const { data, error } = await supabase.rpc('is_event_host');
+      if (!error && data === false) await supabase.auth.signOut();
+    };
+    check();
+    const timer = window.setInterval(check, 30_000);
+    window.addEventListener('focus', check);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', check);
+    };
+  }, [userId]);
+}
+
 export const RequireHost: React.FC<{ session: Session | null | undefined; children: React.ReactNode }> = ({ session, children }) => {
   const location = useLocation();
+  useSignOutWhenRemoved(session);
   if (session === undefined) {
     return <div className="py-32 text-center text-xs font-mono text-zinc-500">Checking your host session…</div>;
   }
