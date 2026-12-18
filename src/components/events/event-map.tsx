@@ -3,6 +3,17 @@ import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import { ExploreTNEvent } from '@/types/events';
 
+// Event fields are typed in by hosts; escape them before they go into the
+// popup's HTML string.
+const esc = (value: unknown) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+
 interface EventMapProps {
   events: ExploreTNEvent[];
   selectedDistrict?: string;
@@ -57,12 +68,12 @@ export const EventMap: React.FC<EventMapProps> = ({ events, selectedDistrict }) 
 
         const popupContent = `
           <div style="font-family: system-ui; width: 200px; padding: 4px;">
-            <img src="${ev.coverImage}" style="width: 100%; height: 90px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;" />
-            <div style="font-size: 10px; font-weight: bold; color: #10b981; text-transform: uppercase;">${ev.category}</div>
-            <div style="font-size: 12px; font-weight: bold; color: #111827; margin: 2px 0;">${ev.title}</div>
-            <div style="font-size: 10px; color: #6b7280;">📅 ${ev.startDate}</div>
-            <div style="font-size: 10px; color: #6b7280;">📍 ${ev.district || (ev as any).location?.district || ''}</div>
-            <a href="/events/${ev.slug}" style="display: block; margin-top: 6px; padding: 4px 8px; background: #10b981; color: black; text-align: center; border-radius: 6px; font-size: 10px; font-weight: bold; text-decoration: none;">View Experience</a>
+            <img src="${esc(ev.coverImage)}" style="width: 100%; height: 90px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;" />
+            <div style="font-size: 10px; font-weight: bold; color: #10b981; text-transform: uppercase;">${esc(ev.category)}</div>
+            <div style="font-size: 12px; font-weight: bold; color: #111827; margin: 2px 0;">${esc(ev.title)}</div>
+            <div style="font-size: 10px; color: #6b7280;">📅 ${esc(ev.startDate)}</div>
+            <div style="font-size: 10px; color: #6b7280;">📍 ${esc(ev.district || (ev as any).location?.district || '')}</div>
+            <a href="/events/${esc(ev.slug)}" style="display: block; margin-top: 6px; padding: 4px 8px; background: #10b981; color: black; text-align: center; border-radius: 6px; font-size: 10px; font-weight: bold; text-decoration: none;">View Experience</a>
           </div>
         `;
 
