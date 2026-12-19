@@ -54,7 +54,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
 
         {/* Category Badge */}
         <div className="absolute top-3 left-3">
-          <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md text-emerald-400 border border-emerald-500/30">
+          <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md text-emerald-400 border border-emerald-500/30">
             {event.category}
           </span>
         </div>
@@ -71,7 +71,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
         {/* Group trip seat counter */}
         {event.groupTripDetails && (
           <div className="absolute bottom-2.5 left-3">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="px-2 py-0.5 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               {event.groupTripDetails.availableSeats} of {event.groupTripDetails.totalSeats} seats open
             </span>
           </div>
@@ -90,7 +90,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
         </div>
 
         {/* Meta: Location & Date */}
-        <div className="space-y-1.5 font-mono text-[11px] text-zinc-400">
+        <div className="space-y-1.5 font-mono text-xs text-zinc-400">
           <div className="flex items-center gap-1.5">
             <Calendar className="size-3.5 text-zinc-500" />
             <span>{event.startDate}</span>
@@ -104,7 +104,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
         {/* Footer: Price & CTA */}
         <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-zinc-500 uppercase block">Admission</span>
+            <span className="text-xs font-mono text-zinc-500 uppercase block">Admission</span>
             <span className="text-xs font-bold text-white font-mono">{getPriceLabel()}</span>
           </div>
 

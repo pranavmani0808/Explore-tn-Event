@@ -198,7 +198,7 @@ export const EventDetailPage: React.FC = () => {
           {/* Booking Card */}
           <div className="p-6 rounded-2xl bg-[#0d121a] border border-zinc-800/80 space-y-4 sticky top-24">
             <div>
-              <span className="text-[10px] font-mono uppercase text-zinc-500 block">Admission Fee</span>
+              <span className="text-xs font-mono uppercase text-zinc-500 block">Admission Fee</span>
               <div className="text-2xl font-bold text-white font-mono mt-0.5">
                 {event.isFree ? 'Free Admission' : `₹${event.price?.toLocaleString()}`}
               </div>
@@ -236,7 +236,7 @@ export const EventDetailPage: React.FC = () => {
             {/* Organizer Profile Card */}
             {event.organizer && (
               <div className="pt-4 border-t border-zinc-800 space-y-3">
-                <span className="text-[10px] font-mono uppercase text-zinc-500 block">Host & Curation</span>
+                <span className="text-xs font-mono uppercase text-zinc-500 block">Host & Curation</span>
                 <div className="flex items-center gap-3">
                   <img src={event.organizer.logo} alt={event.organizer.name} className="size-10 rounded-xl object-cover" />
                   <div>
@@ -244,10 +244,10 @@ export const EventDetailPage: React.FC = () => {
                       <span className="font-bold text-white text-xs">{event.organizer.name}</span>
                       <CheckCircle2 className="size-3 text-emerald-400" />
                     </div>
-                    <p className="text-[10px] text-zinc-400 font-mono">Verified Event Host</p>
+                    <p className="text-xs text-zinc-400 font-mono">Verified Event Host</p>
                   </div>
                 </div>
-                <p className="text-[11px] text-zinc-400 leading-relaxed">{event.organizer.description}</p>
+                <p className="text-xs text-zinc-400 leading-relaxed">{event.organizer.description}</p>
               </div>
             )}
           </div>
@@ -270,7 +270,7 @@ export const EventDetailPage: React.FC = () => {
             ) : (
               <form onSubmit={handleBooking} className="space-y-3 text-xs">
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Full Name</label>
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">Full Name</label>
                   <input
                     type="text"
                     required
@@ -282,7 +282,7 @@ export const EventDetailPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Email Address *</label>
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">Email Address *</label>
                   <input
                     type="email"
                     required
@@ -294,7 +294,7 @@ export const EventDetailPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Mobile / WhatsApp Number</label>
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">Mobile / WhatsApp Number</label>
                   <input
                     type="tel"
                     placeholder="+91 98401 XXXXX"
@@ -306,7 +306,7 @@ export const EventDetailPage: React.FC = () => {
 
                 {!event.isFree && (
                   <div>
-                    <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">Number of Seats / Tickets</label>
+                    <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">Number of Seats / Tickets</label>
                     <input
                       type="number"
                       min={1}

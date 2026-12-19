@@ -122,7 +122,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
+            <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
               Registered Attendees
             </span>
             <span className="text-2xl font-bold font-mono text-white mt-0.5 block">
@@ -136,7 +136,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
+            <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
               Live Checked-In Count
             </span>
             <span className="text-2xl font-bold font-mono text-emerald-400 mt-0.5 block">
@@ -150,7 +150,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-[#ffffff] border border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
+            <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
               Allocated Seats / Passes
             </span>
             <span className="text-2xl font-bold font-mono text-cyan-400 mt-0.5 block">
@@ -219,7 +219,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
       <div className="rounded-2xl bg-[#ffffff] border border-zinc-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-900/80 border-b border-zinc-800 text-[10px] font-mono uppercase text-zinc-400">
+            <thead className="bg-zinc-900/80 border-b border-zinc-800 text-xs font-mono uppercase text-zinc-400">
               <tr>
                 <th className="px-4 py-3">Attendee</th>
                 <th className="px-4 py-3">Event</th>
@@ -241,15 +241,15 @@ export const EventLiveAttendeesPage: React.FC = () => {
                   <tr key={b.id} className="hover:bg-zinc-900/40 transition-colors">
                     <td className="px-4 py-3.5">
                       <div className="font-bold text-white">{b.userName}</div>
-                      <div className="font-mono text-[11px] text-zinc-400">{b.userEmail}</div>
+                      <div className="font-mono text-xs text-zinc-400">{b.userEmail}</div>
                       {b.userPhone && (
-                        <div className="font-mono text-[10px] text-zinc-500">{b.userPhone}</div>
+                        <div className="font-mono text-xs text-zinc-500">{b.userPhone}</div>
                       )}
                     </td>
 
                     <td className="px-4 py-3.5 max-w-[200px]">
                       <div className="font-medium text-white truncate">{b.eventTitle}</div>
-                      <div className="font-mono text-[10px] text-zinc-500">
+                      <div className="font-mono text-xs text-zinc-500">
                         {b.bookingType} · ₹{b.totalAmount}
                       </div>
                     </td>
@@ -263,14 +263,14 @@ export const EventLiveAttendeesPage: React.FC = () => {
                           {b.allocatedSeats.map((seat, i) => (
                             <span
                               key={i}
-                              className="px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/50 font-mono text-[10px]"
+                              className="px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/50 font-mono text-xs"
                             >
                               {seat}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[10px] font-mono text-amber-400 block mt-0.5">
+                        <span className="text-xs font-mono text-amber-400 block mt-0.5">
                           ⚠️ Not yet assigned
                         </span>
                       )}
@@ -278,7 +278,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
 
                     <td className="px-4 py-3.5 font-mono">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                           b.status === 'CONFIRMED'
                             ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                             : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
@@ -310,7 +310,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
                         )}
                       </button>
                       {b.checkedIn && b.checkedInAt && (
-                        <div className="text-[10px] font-mono text-zinc-500 mt-1">
+                        <div className="text-xs font-mono text-zinc-500 mt-1">
                           At: {new Date(b.checkedInAt).toLocaleTimeString()}
                         </div>
                       )}
@@ -351,7 +351,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
 
             <form onSubmit={handleSaveSeats} className="space-y-4 text-xs">
               <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                   Seat Numbers / Labels (Comma separated)
                 </label>
                 <input
@@ -361,7 +361,7 @@ export const EventLiveAttendeesPage: React.FC = () => {
                   onChange={(e) => setSeatInput(e.target.value)}
                   className="w-full h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-emerald-500"
                 />
-                <p className="text-[11px] text-zinc-500 mt-1.5 font-mono">
+                <p className="text-xs text-zinc-500 mt-1.5 font-mono">
                   Separate multiple seats by comma (e.g. "Seat #1, Seat #2")
                 </p>
               </div>

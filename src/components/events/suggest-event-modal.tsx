@@ -57,7 +57,7 @@ export const SuggestEventModal: React.FC<SuggestEventModalProps> = ({ isOpen, on
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
             <div>
-              <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+              <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                 Event or Festival Name *
               </label>
               <input
@@ -72,7 +72,7 @@ export const SuggestEventModal: React.FC<SuggestEventModalProps> = ({ isOpen, on
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                   District *
                 </label>
                 <input
@@ -86,7 +86,7 @@ export const SuggestEventModal: React.FC<SuggestEventModalProps> = ({ isOpen, on
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                   Celebration Month / Dates
                 </label>
                 <input
@@ -100,7 +100,7 @@ export const SuggestEventModal: React.FC<SuggestEventModalProps> = ({ isOpen, on
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+              <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                 Description & Rituals
               </label>
               <textarea
@@ -114,7 +114,7 @@ export const SuggestEventModal: React.FC<SuggestEventModalProps> = ({ isOpen, on
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                   Your Name
                 </label>
                 <input
@@ -127,7 +127,7 @@ export const SuggestEventModal: React.FC<SuggestEventModalProps> = ({ isOpen, on
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                   Contact Email
                 </label>
                 <input

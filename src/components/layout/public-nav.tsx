@@ -32,7 +32,7 @@ export const PublicNav: React.FC<{ session: Session | null | undefined }> = ({ s
             </div>
             <div>
               <span className="font-bold text-white text-base tracking-tight">ExploreTN</span>
-              <span className="ml-1 text-[10px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">
+              <span className="ml-1 text-xs font-mono text-emerald-400 uppercase tracking-wider font-semibold">
                 Host Portal
               </span>
             </div>

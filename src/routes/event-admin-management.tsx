@@ -250,7 +250,7 @@ export const EventAdminManagementPage: React.FC = () => {
       <div className="rounded-2xl bg-[#ffffff] border border-zinc-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-900/80 border-b border-zinc-800 text-[10px] font-mono uppercase text-zinc-400">
+            <thead className="bg-zinc-900/80 border-b border-zinc-800 text-xs font-mono uppercase text-zinc-400">
               <tr>
                 <th className="px-4 py-3">Event Details</th>
                 <th className="px-4 py-3">Category</th>
@@ -272,10 +272,10 @@ export const EventAdminManagementPage: React.FC = () => {
                       />
                       <div>
                         <div className="font-bold text-white line-clamp-1">{ev.title}</div>
-                        <div className="text-[11px] font-mono text-zinc-400 line-clamp-1">
+                        <div className="text-xs font-mono text-zinc-400 line-clamp-1">
                           /{ev.slug}
                         </div>
-                        <div className="text-[10px] text-zinc-500 mt-0.5">
+                        <div className="text-xs text-zinc-500 mt-0.5">
                           ID: {ev.id}
                         </div>
                       </div>
@@ -283,26 +283,26 @@ export const EventAdminManagementPage: React.FC = () => {
                   </td>
 
                   <td className="px-4 py-3.5">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-zinc-800 text-emerald-400 border border-zinc-700">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-zinc-800 text-emerald-400 border border-zinc-700">
                       {ev.category}
                     </span>
                   </td>
 
                   <td className="px-4 py-3.5 font-mono">
                     <div className="text-zinc-300 font-bold">{ev.startDate}</div>
-                    <div className="text-[11px] text-zinc-500">📍 {ev.district}</div>
+                    <div className="text-xs text-zinc-500">📍 {ev.district}</div>
                   </td>
 
                   <td className="px-4 py-3.5 font-mono">
                     <div className="text-white font-bold">{ev.priceDisplay}</div>
-                    <div className="text-[11px] text-zinc-400">
+                    <div className="text-xs text-zinc-400">
                       Seats: {ev.availableSeats ?? '—'} / {ev.totalCapacity ?? '—'}
                     </div>
                   </td>
 
                   <td className="px-4 py-3.5 font-mono">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                         ev.status === 'APPROVED'
                           ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                           : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
@@ -360,7 +360,7 @@ export const EventAdminManagementPage: React.FC = () => {
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Event Title *
                   </label>
                   <input
@@ -374,7 +374,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     URL Slug
                   </label>
                   <input
@@ -387,7 +387,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Category *
                   </label>
                   <select
@@ -414,7 +414,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Start Date *
                   </label>
                   <input
@@ -427,7 +427,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     End Date (Optional)
                   </label>
                   <input
@@ -439,7 +439,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     District *
                   </label>
                   <input
@@ -453,7 +453,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Time Description
                   </label>
                   <input
@@ -466,7 +466,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Venue / Full Address *
                   </label>
                   <input
@@ -480,7 +480,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Admission Type
                   </label>
                   <div className="flex items-center gap-4 h-9">
@@ -504,7 +504,7 @@ export const EventAdminManagementPage: React.FC = () => {
 
                 {!currentEvent.isFree && (
                   <div>
-                    <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                    <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                       Ticket Price (₹)
                     </label>
                     <input
@@ -525,7 +525,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 )}
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Total Seat Capacity
                   </label>
                   <input
@@ -544,7 +544,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Available Seats
                   </label>
                   <input
@@ -559,7 +559,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Cover Image URL
                   </label>
                   <input
@@ -572,7 +572,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Short Description *
                   </label>
                   <textarea
@@ -588,7 +588,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Full Description / Itinerary Details
                   </label>
                   <textarea
@@ -603,7 +603,7 @@ export const EventAdminManagementPage: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-zinc-400 font-bold mb-1">
+                  <label className="block text-xs font-mono uppercase text-zinc-400 font-bold mb-1">
                     Tags (Comma separated)
                   </label>
                   <input
