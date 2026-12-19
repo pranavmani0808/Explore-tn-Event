@@ -44,7 +44,7 @@ export const HostLoginPage: React.FC<{ session: Session | null | undefined }> = 
         </label>
         {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
         <Button type="submit" size="lg" loading={loading} className="w-full">Sign in</Button>
-        <p className="text-[11px] text-zinc-500">No account? Host accounts are created by the ExploreTN team.</p>
+        <p className="text-xs text-zinc-500">No account? Host accounts are created by the ExploreTN team.</p>
       </form>
     </div>
   );

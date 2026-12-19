@@ -23,7 +23,7 @@ export const CalendarView: React.FC = () => {
             }`}
           >
             <div>{m.month}</div>
-            <div className={`text-[10px] ${selectedMonthIndex === idx ? 'text-zinc-900' : 'text-emerald-400'}`}>
+            <div className={`text-xs ${selectedMonthIndex === idx ? 'text-zinc-900' : 'text-emerald-400'}`}>
               {m.tamilMonth}
             </div>
           </button>
@@ -57,8 +57,8 @@ export const CalendarView: React.FC = () => {
               >
                 <div>
                   <p className="text-xs font-bold text-white">{fest.name}</p>
-                  <p className="text-[10px] font-mono text-emerald-400 mt-0.5">📍 {fest.district}</p>
-                  <span className="text-[10px] text-zinc-500 font-mono mt-1 block">{fest.status}</span>
+                  <p className="text-xs font-mono text-emerald-400 mt-0.5">📍 {fest.district}</p>
+                  <span className="text-xs text-zinc-500 font-mono mt-1 block">{fest.status}</span>
                 </div>
                 <Sparkles className="size-3.5 text-amber-400 shrink-0" />
               </div>

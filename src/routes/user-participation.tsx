@@ -83,7 +83,7 @@ export const UserParticipationPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
+            <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
               Active Bookings
             </span>
             <span className="text-2xl font-bold font-mono text-emerald-400 mt-0.5 block">
@@ -97,7 +97,7 @@ export const UserParticipationPage: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
+            <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
               Events Attended / Checked-in
             </span>
             <span className="text-2xl font-bold font-mono text-cyan-400 mt-0.5 block">
@@ -111,7 +111,7 @@ export const UserParticipationPage: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-[#0d121a] border border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold block">
+            <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
               Total Booking Value
             </span>
             <span className="text-2xl font-bold font-mono text-white mt-0.5 block">
@@ -183,11 +183,11 @@ export const UserParticipationPage: React.FC = () => {
                 {/* Event info */}
                 <div className="space-y-2 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] text-zinc-500 uppercase">
+                    <span className="font-mono text-xs text-zinc-500 uppercase">
                       ID: {b.id}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider ${
                         isConfirmed
                           ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                           : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
@@ -196,11 +196,11 @@ export const UserParticipationPage: React.FC = () => {
                       {b.status}
                     </span>
                     {b.checkedIn ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
                         ✓ Checked-In On Site
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-zinc-800 text-zinc-400 border border-zinc-700">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-zinc-800 text-zinc-400 border border-zinc-700">
                         Pending Arrival
                       </span>
                     )}
