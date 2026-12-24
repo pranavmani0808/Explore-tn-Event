@@ -6,7 +6,7 @@ import { NO_PERSONAL_DATA, cleanEvent, cleanSpan } from './lib/error-privacy';
 // Error reports to Sentry. main.tsx imports this file first, so errors during start-up are caught too.
 // A DSN only allows sending reports, and every browser can see it, so it is safe in the code.
 // Local development sends nothing unless VITE_SENTRY_DSN is set.
-const PUBLIC_DSN = '__DSN__';
+const PUBLIC_DSN = 'https://bfe66fcfb0523fe387da5a88441b1e5e@o4512658369478656.ingest.us.sentry.io/4512658443403264';
 
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN || (import.meta.env.PROD ? PUBLIC_DSN : undefined),
